@@ -1,4 +1,4 @@
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
+# 19AI304-Fundamentals-of-C-Programming
 # IAPR-2- Module 2 - FoC
 ## 3. Implementation of programs using conditional statements.
 ## 4. Implementation of programs using various control statements.
@@ -15,7 +15,7 @@
   
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date :11.11.2026
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +56,34 @@
 ### Step 11:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int main()
+{
+    float m1, m2, m3, avg;
+
+    scanf("%f %f %f", &m1, &m2, &m3);
+
+    avg = (m1 + m2 + m3) / 3;
+
+    if (avg >= 90.0)
+        printf("Grade: A");
+    else if (avg >= 75.0)
+        printf("Grade: B");
+    else if (avg >= 60.0)
+        printf("Grade: C");
+    else if (avg >= 50.0)
+        printf("Grade: D");
+    else
+        printf("Grade: F");
+
+    return 0;
+}
+```
 # Output:
+<img width="611" height="307" alt="image" src="https://github.com/user-attachments/assets/1112439b-a3c9-4a64-9a01-32e074a51307" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -64,7 +91,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:7
   Develop a C program to display the multiplication table of a given number (15) up to 10.
-# Date : 
+# Date : 11.11.2026
 # Aim:
  To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
 # Algorithm:
@@ -88,7 +115,22 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+```
+#include <stdio.h>
+int main()
+{
+    int i, n = 15;
+
+    for(i = 1; i <= 10; i++)
+    {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+    return 0;
+}
+```
 # Output:
+<img width="725" height="522" alt="image" src="https://github.com/user-attachments/assets/538b5469-b367-40d8-866c-b65a8baac7a1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -96,7 +138,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:8
   Develop a C program to check whether a given number is prime or not.
-# Date : 
+# Date : 11.11.2026
 # Aim:
  To develop a C program that determines whether an input number is a prime number using a while loop.
 # Algorithm:
@@ -131,10 +173,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+```
+#include <stdio.h>
+int main()
+{
+    int n, i, flag = 1;
+    scanf("%d", &n);
+    if (n <= 1)
+        flag = 0;
+    else
+    {
+        for (i = 2; i <= n / 2; i++)
+        {
+            if (n % i == 0)
+            {
+                flag = 0;
+                break;
+            }
+        }
+    }
+    if (flag == 1)
+        printf("Prime");
+    else
+        printf("Not Prime");
+    return 0;
+}
+```
 # Output:
+<img width="725" height="522" alt="image" src="https://github.com/user-attachments/assets/7a5edb51-e45a-46b5-a0ea-55d06758f7f1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
 # IAPR-2- Module 2 - FoC
@@ -147,7 +216,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  4   2  
  54321
  ```
-# Date : 
+# Date : 11.11.2026
 # Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
@@ -163,15 +232,10 @@ Thus, the program was implemented and executed successfully, and the required ou
   Set i = 1.
 ### Step 6:  
   Repeat the following steps until i > n:
-  
   Step 6.1: For j from i to n, print j if i == 1 or j == i, otherwise print a space.
-  
   Step 6.2: Set k = j - 2.
-  
   Step 6.3: For j from 1 to i - 1, print k if i == n or j == i - 1, otherwise print a space.
-  
   Step 6.4: Decrease k after each print.
-  
   Step 6.5: Move to the next line.
   
 ### Step 7: 
@@ -179,7 +243,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+```
+#include <stdio.h>
+int main()
+{
+    int i, j;
+    for(i = 1; i <= 5; i++)
+    {
+        for(j = 1; j <= 5; j++)
+        {
+            if(i == 1)
+                printf("%d", j);
+            else if(i == 5)
+                printf("%d", 6 - j);
+            else if(j == 1)
+                printf("%d", i);
+            else if(j == 5)
+                printf("%d", 6 - i);
+            else
+                printf(" ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+```
 # Output:
+
+<img width="586" height="369" alt="image" src="https://github.com/user-attachments/assets/96f0f19e-d852-4432-8f09-10c92433dd22" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -190,19 +282,12 @@ Thus, the program was implemented and executed successfully, and the required ou
   Generate the C code to display the pattern below.  
   
  0
- 
  7  0  7
- 
  6  7  0  7  6
- 
  5  6  7  0  7  6  5
- 
  4  5  6  7  0  7  6  5  4
- 
  3  4  5  6  7  0  7  6  5  4  3
- 
  2  3  4  5  6  7  0  7  6  5  4  3  2
- 
  1  2  3  4  5  6  7  0  7  6  5  4  3  2  1
 
 # Aim: 
@@ -232,6 +317,28 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+# Program:
+```
+#include <stdio.h>
+int main()
+{
+    int i, j, k, n = 7;
+    for(i = 0; i <= n; i++)
+    {
+        for(j = 0; j < n - i; j++)
+            printf("  ");
+        for(k = n - i; k <= n; k++)
+            printf("%d ", k);
+        for(k = n - 1; k >= n - i; k--)
+            printf("%d ", k);
+        printf("\n");
+    }
+    return 0;
+}
+```
+# Output:
+
+<img width="702" height="457" alt="image" src="https://github.com/user-attachments/assets/1311d7b8-8473-4788-890f-d89235d5683f" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
-
